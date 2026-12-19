@@ -1,0 +1,30 @@
+excludes = [".direnv/*", "result", "result-*"]
+
+[formatter.alejandra]
+command = "alejandra"
+includes = ["*.nix"]
+
+[formatter.just]
+command = "just"
+options = ["--fmt", "--justfile"]
+includes = ["Justfile"]
+
+[formatter.prettier]
+command = "prettier"
+options = ["--write"]
+includes = ["*.html", "*.css", "*.js", "*.md", "*.yaml", "*.yml", "*.json"]
+
+[formatter.shfmt]
+command = "shfmt"
+options = ["-i", "2", "-w"]
+includes = ["*.sh"]
+
+[formatter.taplo]
+command = "taplo"
+includes = ["*.toml"]
+options = ["format"]
+
+[formatter.ruff]
+command = "ruff"
+options = ["format"]
+includes = ["*.py"]

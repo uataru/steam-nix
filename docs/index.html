@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Option reference · steam-nix</title>
+    <meta
+      name="description"
+      content="Browse Steam and Millennium options for NixOS and Home Manager. Search types, defaults and Nix examples."
+    />
+    <meta name="theme-color" content="#101720" />
+    <meta property="og:title" content="steam-nix · Option reference" />
+    <meta
+      property="og:description"
+      content="Configure Steam shortcuts, per-game preferences and Millennium themes with Nix."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://uataru.github.io/steam-nix/" />
+    <link rel="canonical" href="https://uataru.github.io/steam-nix/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101720'/%3E%3Cpath d='M3 10 16 3 29 10 16 17Z' fill='%2380d8ea'/%3E%3Cpath d='m3 16 13 7 13-7M3 22l13 7 13-7' fill='none' stroke='%2380d8ea' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <!-- styles -->
+  </head>
+  <body>
+    <a class="skip" href="#options">Skip to options</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#top">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M3 10 16 3 29 10 16 17Z" fill="#80d8ea" />
+            <path
+              d="m3 16 13 7 13-7M3 22l13 7 13-7"
+              stroke="#80d8ea"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+          </svg>
+          steam-nix
+        </a>
+        <label class="search">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="m13 13 5 5" />
+          </svg>
+          <input
+            type="search"
+            aria-label="Search options"
+            placeholder="Search options…"
+            autocomplete="off"
+          />
+          <kbd>/</kbd>
+        </label>
+        <a class="repo" href="https://github.com/uataru/steam-nix">GitHub ↗</a>
+      </div>
+    </header>
+    <div class="layout" id="top">
+      <nav aria-label="Options">
+        <button
+          id="toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          Browse options <span>⌄</span>
+        </button>
+        <div id="links"><!-- navigation --></div>
+      </nav>
+      <main id="options">
+        <div class="intro">
+          <h1>Option reference</h1>
+          <p>
+            Configure Steam on NixOS. Manage per-account preferences in Home
+            Manager and add Millennium or a theme when you want them.
+          </p>
+          <details id="installation">
+            <summary>Set up both modules</summary>
+            <p>Allow the unfree Steam package. Add this input to your flake.</p>
+            <pre><code>inputs.steam-nix.url = "github:uataru/steam-nix";</code></pre>
+            <p>Pass inputs to your NixOS module with Home Manager enabled.</p>
+            <pre><code>{inputs, ...}: {
+  imports = [inputs.steam-nix.nixosModules.default];
+  programs.steam.enable = true;
+
+  home-manager.sharedModules = [
+    inputs.steam-nix.homeManagerModules.default
+    {programs.steam.preferences.startupNews = false;}
+  ];
+}</code></pre>
+            <p>
+              To use Millennium, set
+              <code>programs.steam.millennium.enable = true;</code> in NixOS.
+              This also enables Steam. To install a theme, set
+              <code>programs.millennium.theme</code> in Home Manager. Plain
+              Steam skips theme installation.
+            </p>
+            <p>
+              Exit Steam and relaunch to apply changes. On a new machine, sign
+              in once first. Unset preferences leave Steam in control. Keep
+              credentials out of these options because Nix stores generated
+              files in the Nix store.
+            </p>
+          </details>
+        </div>
+        <div class="results">
+          <output aria-live="polite">@count@ options</output>
+          <button id="clear" hidden>Clear search</button>
+        </div>
+        <p id="empty" hidden>No matches. Try “theme”, “shortcut” or “VDF”.</p>
+        <!-- articles -->
+        <footer>
+          <a href="#top">Back to top ↑</a
+          ><a href="https://github.com/uataru/steam-nix/issues"
+            >Report an issue ↗</a
+          >
+        </footer>
+      </main>
+    </div>
+    <!-- script -->
+  </body>
+</html>
