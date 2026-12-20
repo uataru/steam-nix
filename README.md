@@ -75,8 +75,28 @@ The launcher remembers each successful ID lookup under
 mapping. If you uninstall the theme in Millennium, the launcher respects
 the removal. Delete the corresponding `<ID>.json` mapping to reinstall it.
 
-Leave `programs.millennium.quickCss` unset to use Millennium's editor.
-Setting it makes Home Manager own `~/.config/millennium/quick.css`.
+### CSS overrides
+
+Use `programs.millennium.quickCss` to style the Steam UI. This example
+hides the two parts of the SpaceTheme label beside the Steam icon.
+
+```nix
+programs.millennium.quickCss = ''
+  :root .SteamButton::after,
+  :root .RootMenuButton:nth-of-type(1)::after {
+    content: none !important;
+  }
+'';
+```
+
+Home Manager places `steam-nix.css` beside the theme directories and writes
+an import to `~/.config/millennium/quick.css`. The rules apply across themes
+and survive theme updates. Leave `quickCss` unset to use Millennium's editor.
+
+Millennium's local theme loader automatically translates supported class
+names using its bundled class map. If Steam changes its UI before the map
+catches up, update the host's Millennium package once a compatible map is
+available.
 
 ## Steam preferences
 

@@ -49,7 +49,19 @@
       millennium.settings.misc.hasShownWelcomeModal = true;
     };
   };
-  styled = home {programs.millennium.quickCss = "body { color: red; }";};
+  cssPath = "Steam/millennium/themes/steam-nix.css";
+  cssImport = ''@import url("https://millennium.host/v1/themes/steam-nix.css");'';
+  css = ''
+    body { color: red; }
+    .SteamButton { opacity: 0.8; }
+  '';
+  styled = home {programs.millennium.quickCss = css;};
+  noCss = home {
+    programs.millennium = {
+      enable = false;
+      quickCss = css;
+    };
+  };
   missingTheme = home {programs.millennium.conditions.Toggle = "yes";};
   localConfig = import ../modules/home/local-config.nix {inherit (pkgs) lib;};
   rejects = settings: let
@@ -96,9 +108,14 @@ in {
     assert (builtins.fromJSON enabled.xdg.configFile.${preset}.text).millennium.theme == null;
     assert (builtins.fromJSON preferences.xdg.configFile.${preset}.text).millennium.theme == "abcdefghijklmnopqrst";
     assert !(builtins.hasAttr "millennium/quick.css" enabled.xdg.configFile);
+    assert !(builtins.hasAttr cssPath enabled.xdg.dataFile);
     assert !(builtins.hasAttr "millennium/config.json" enabled.xdg.configFile);
     assert !(builtins.tryEval missingTheme.home.activationPackage.drvPath).success;
-    assert styled.xdg.configFile."millennium/quick.css".text == "body { color: red; }";
+    assert styled.programs.millennium.enable;
+    assert styled.xdg.dataFile.${cssPath}.text == css;
+    assert styled.xdg.configFile."millennium/quick.css".text == cssImport;
+    assert !(builtins.hasAttr cssPath noCss.xdg.dataFile);
+    assert !(builtins.hasAttr "millennium/quick.css" noCss.xdg.configFile);
       pkgs.runCommand "steam-nix-modules" {} ''
         touch "$out"
       '';
