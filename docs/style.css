@@ -301,6 +301,40 @@ pre {
   border-radius: 5px;
   background: var(--paper);
 }
+#class-map {
+  margin-top: 24px;
+}
+#class-map h3 {
+  margin: 0;
+  font-size: 17px;
+}
+#class-map p {
+  margin: 8px 0 16px;
+}
+#class-map a,
+#class-more {
+  color: var(--sky);
+  text-decoration: underline;
+}
+#class-count {
+  display: block;
+  margin: 14px 0 8px;
+}
+#class-results {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  font: 13px/1.6 var(--mono);
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+#class-results dt {
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+#class-more {
+  padding: 4px 0;
+  font-size: 14px;
+}
 @media (max-width: 980px) {
   .layout,
   .bar {
@@ -370,6 +404,7 @@ pre {
   header,
   nav,
   button,
+  .search,
   details {
     display: none;
   }

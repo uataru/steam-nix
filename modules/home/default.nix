@@ -38,8 +38,13 @@ in {
     quickCss = lib.mkOption {
       type = lib.types.nullOr lib.types.lines;
       default = null;
-      example = ":root .SteamButton::after { content: none !important; }";
-      description = "CSS overrides for all themes. Millennium automatically translates supported Steam class names using its bundled class map. Leave unset to edit Quick CSS in Millennium.";
+      example = ''
+        :root .SteamButton::after,
+        :root .RootMenuButton:nth-of-type(1)::after {
+          content: none !important;
+        }
+      '';
+      description = "CSS overrides for all themes. Home Manager imports steam-nix.css through Millennium’s local theme loader, which remaps named selectors to Steam UI classes at load time. The example hides both parts of the SpaceTheme label. Leave unset to edit Quick CSS in Millennium.";
     };
   };
 

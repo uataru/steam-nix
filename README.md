@@ -77,8 +77,9 @@ the removal. Delete the corresponding `<ID>.json` mapping to reinstall it.
 
 ### CSS overrides
 
-Use `programs.millennium.quickCss` to style the Steam UI. This example
-hides the two parts of the SpaceTheme label beside the Steam icon.
+Enable `programs.steam.millennium.enable` on the NixOS host, then set
+`programs.millennium.quickCss` in Home Manager. No theme ID is required.
+This example hides the two parts of the SpaceTheme label beside the Steam icon.
 
 ```nix
 programs.millennium.quickCss = ''
@@ -89,14 +90,47 @@ programs.millennium.quickCss = ''
 '';
 ```
 
-Home Manager places `steam-nix.css` beside the theme directories and writes
-an import to `~/.config/millennium/quick.css`. The rules apply across themes
-and survive theme updates. Leave `quickCss` unset to use Millennium's editor.
+#### Find a Steam UI selector
 
-Millennium's local theme loader automatically translates supported class
-names using its bundled class map. If Steam changes its UI before the map
-catches up, update the host's Millennium package once a compatible map is
-available.
+Search the [Steam UI class map](https://uataru.github.io/steam-nix/#class-map)
+by name or paste a generated class from Steam's inspector. The same lookup
+works offline in `result-docs/index.html` after `just docs`.
+
+- Copy the **left-hand selector** with its original capitalization. For
+  example, `.SteamButton:hover` targets the Steam button on hover. Millennium
+  leaves attribute selectors such as `[class~="SteamButton"]` unchanged.
+- Check the **right-hand classes** for other matches. A name such as
+  `.PlayButton` can expand to several classes via `:is()`. Add a parent
+  selector from the inspected UI to limit the rule to one area.
+- Unknown names stay literal. The reference shows the map bundled with
+  this project's pinned Millennium version. Your host's `nixpkgs` may
+  supply a different version.
+
+#### Organize overrides
+
+As the stylesheet grows, split it by UI area. Home Manager joins
+`quickCss` definitions from separate modules with newlines. To control
+the order explicitly, read the files together in one definition.
+
+```nix
+programs.millennium.quickCss = builtins.concatStringsSep "\n" [
+  (builtins.readFile ./menu.css)
+  (builtins.readFile ./library.css)
+];
+```
+
+Home Manager writes the combined CSS to
+`$XDG_DATA_HOME/Steam/millennium/themes/steam-nix.css` and imports it from
+`$XDG_CONFIG_HOME/millennium/quick.css` through
+`https://millennium.host/v1/themes/steam-nix.css`. This lets Millennium's
+local theme loader remap selectors at load time. The files on disk keep
+the original names. Rules apply across themes and survive theme updates.
+Leave `quickCss` unset to use Millennium's editor.
+
+After applying the configuration, fully exit and restart Steam. If a
+selector stops matching after a Steam update, look for
+`theme class remapper` in Millennium's log. If the table is out of date,
+update the host's Millennium package once a compatible map is available.
 
 ## Steam preferences
 
